@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Lexical Analysis</title>
+<link rel="stylesheet" href="Lexical.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Lexical Analysis</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <a href="../Preprocessor/Pre.html" class="tab completed">1. Preprocessor</a>
+    <div class="tab active">2. Lexical Analysis</div>
+    <a href="../Syntax/Syntax.html" class="tab">3. Syntax Analysis</a>
+    <a href="../Semantic/Semantic.html" class="tab">4. Semantic Analysis</a>
+    <a href="../Intermediate/Intermediate.html" class="tab">5. Intermediate Code</a>
+    <a href="../Optimization/Optimization.html" class="tab">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab">7. Code Generation</a>
+</div>
+<div class="source-editor-card">
+
+    <div class="editor-topbar">
+        <div class="editor-title">
+            <span class="yellow-dot"></span>
+            <h2>Source Code</h2>
+            <span class="file-badge">main.c</span>
+        </div>
+
+        <div class="editor-actions">
+            <button class="secondary-btn" onclick="loadPreviousPhaseInput()">Load From Preprocessor</button>
+            <button class="secondary-btn" onclick="loadSample()">Load Sample</button>
+            <button class="secondary-btn" onclick="clearAll()">Clear</button>
+            <button class="main-run-btn" onclick="runLexicalAnalyzer()">▷ Run Lexical Analysis</button>
+        </div>
+    </div>
+
+    <div class="code-editor-box">
+        <div class="line-numbers" id="lineNumbers">1</div>
+
+        <div class="editor-wrapper">
+            <pre id="highlightLayer"></pre>
+<textarea id="codeInput" spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int sum = a + b;
+    printf("%d", sum);
+    return 0;
+}</textarea>
+        </div>
+    </div>
+
+    <div class="editor-statusbar">
+        <div>
+            Lines: <b id="lineCount">0</b>
+            <span>Chars: <b id="charCount">0</b></span>
+        </div>
+
+        <div>
+            <span id="analysisStatus">Ready</span>
+            <span>·</span>
+            <span><b id="statusTokenCount">0</b> tokens</span>
+            <span>·</span>
+            <span><b id="statusErrorCount">0</b> errors</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>TOTAL TOKENS</h3>
+        <p id="totalTokens">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>IDENTIFIERS</h3>
+        <p id="identifierCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>KEYWORDS</h3>
+        <p id="keywordCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>ERRORS</h3>
+        <p class="green-number" id="errorCount">0</p>
+    </div>
+
+</div>
+
+<div class="card lexical-output-card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Lexical Analysis Output</h2>
+        <span class="status-badge cyan">Phase 02</span>
+    </div>
+
+    <div class="mini-stats-grid">
+        <div class="mini-stat">
+            <h3>TOKENS</h3>
+            <p id="miniTokenCount">0</p>
+        </div>
+
+        <div class="mini-stat">
+            <h3>SYMBOLS</h3>
+            <p id="miniSymbolCount">0</p>
+        </div>
+
+        <div class="mini-stat">
+            <h3>ERRORS</h3>
+            <p class="green-number" id="miniErrorCount">0</p>
+        </div>
+    </div>
+
+    <div class="terminal-output" id="lexicalOutput">Lexical analysis output will appear here...</div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Token Stream</h2>
+        <span class="status-badge cyan" id="streamCount">0 tokens</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Type</th>
+                    <th>Line</th>
+                    <th>Column</th>
+                </tr>
+            </thead>
+            <tbody id="tokenStreamBody">
+                <tr>
+                    <td colspan="4">Token stream will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Grouped Tokens</h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Keywords</th>
+                    <th>Identifiers</th>
+                    <th>Numbers</th>
+                    <th>Operators</th>
+                    <th>Symbols</th>
+                    <th>Strings</th>
+                </tr>
+            </thead>
+            <tbody id="groupedTokensBody">
+                <tr>
+                    <td colspan="6">Grouped tokens will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Symbol Table</h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Data Type</th>
+                    <th>Category</th>
+                    <th>Scope</th>
+                    <th>Line</th>
+                </tr>
+            </thead>
+            <tbody id="symbolTableBody">
+                <tr>
+                    <td colspan="5">Symbol table will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Lexical Errors</h2>
+        <span class="status-badge green" id="errorStatus">clean</span>
+    </div>
+
+    <div class="error-box" id="lexicalErrors">No lexical errors found.</div>
+</div>
+
+<script src="Lexical.js"></script>
+</body>
+</html>

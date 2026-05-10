@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Syntax Analysis</title>
+<link rel="stylesheet" href="Syntax.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Syntax Analysis</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <a href="../Preprocessor/Pre.html" class="tab completed">1. Preprocessor</a>
+    <a href="../Lexical/Lexical.html" class="tab completed">2. Lexical Analysis</a>
+    <div class="tab active">3. Syntax Analysis</div>
+    <a href="../Semantic/Semantic.html" class="tab">4. Semantic Analysis</a>
+    <a href="../Intermediate/Intermediate.html" class="tab">5. Intermediate Code</a>
+    <a href="../Optimization/Optimization.html" class="tab">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab">7. Code Generation</a>
+</div>
+
+<div class="source-editor-card">
+
+    <div class="editor-topbar">
+        <div class="editor-title">
+            <span class="yellow-dot"></span>
+            <h2>Source Code</h2>
+            <span class="file-badge">main.c</span>
+        </div>
+
+        <div class="editor-actions">
+            <button class="secondary-btn" onclick="loadPreviousPhaseInput()">Load Previous Phase Input</button>
+            <button class="secondary-btn" onclick="loadSample()">Load Sample</button>
+            <button class="secondary-btn" onclick="clearAll()">Clear</button>
+            <button class="main-run-btn" onclick="runSyntaxAnalysis()">▷ Run Syntax Analysis</button>
+        </div>
+    </div>
+
+    <div class="code-editor-box">
+        <div class="line-numbers" id="lineNumbers">1</div>
+
+        <div class="editor-wrapper">
+            <pre id="highlightLayer"></pre>
+<textarea id="codeInput" spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int sum = a + b;
+    return 0;
+}</textarea>
+        </div>
+    </div>
+
+    <div class="editor-statusbar">
+        <div>
+            Lines: <b id="lineCount">0</b>
+            <span>Chars: <b id="charCount">0</b></span>
+        </div>
+
+        <div>
+            <span id="analysisStatus">Ready</span>
+            <span>·</span>
+            <span><b id="activeParserLabel">Operator Precedence</b></span>
+        </div>
+    </div>
+
+</div>
+
+<div class="card output-card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Syntax Analysis Output</h2>
+        <span class="status-badge cyan">Phase 03</span>
+    </div>
+
+    <div class="message-box" id="syntaxOutputMessage">
+        Active parser: <span class="highlight-cyan">Operator Precedence</span>. See full details below.
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Parser Selection</h2>
+    </div>
+
+    <div class="parser-buttons">
+        <button class="parser-btn active-parser" onclick="selectParser('operator')">Operator Precedence</button>
+        <button class="parser-btn" onclick="selectParser('rd')">Recursive Descent</button>
+        <button class="parser-btn" onclick="selectParser('ll1')">LL(1)</button>
+        <button class="parser-btn" onclick="selectParser('lr0')">LR(0)</button>
+        <button class="parser-btn" onclick="selectParser('slr1')">SLR(1)</button>
+        <button class="parser-btn" onclick="selectParser('clr1')">CLR(1)</button>
+        <button class="parser-btn" onclick="selectParser('lalr1')">LALR(1)</button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Input Expression / Token Stream</h2>
+        <span class="status-badge yellow" id="inputParserTag">operator precedence</span>
+    </div>
+
+    <div class="token-box">
+        <div class="token-box-title">Derived parser input from previous lexical phase</div>
+        <div class="token-box-value" id="derivedExpression">id + id * id</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Grammar Rules</h2>
+        <span class="status-badge yellow" id="grammarCount">0 rules</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Production</th>
+                </tr>
+            </thead>
+            <tbody id="grammarRulesBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="double-grid">
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> FIRSTVT / FIRST Table</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Non-Terminal</th>
+                        <th>Set</th>
+                    </tr>
+                </thead>
+                <tbody id="firstvtBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> LASTVT / FOLLOW Table</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Non-Terminal</th>
+                        <th>Set</th>
+                    </tr>
+                </thead>
+                <tbody id="lastvtBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> <span id="mainTableTitle">Operator Precedence Table</span></h2>
+        <span class="status-badge yellow" id="mainTableSize">0×0</span>
+    </div>
+
+    <div class="table-wrap">
+        <table id="mainParserTable"></table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Meaning of Symbols</h2>
+    </div>
+
+    <div class="meaning-grid" id="meaningGrid"></div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> <span id="parsingStepsTitle">Parsing Steps</span></h2>
+        <span class="status-badge green" id="parseStatus">Accepted</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead id="stepsHead"></thead>
+            <tbody id="parsingStepsBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Parse Tree</h2>
+        <span class="status-badge cyan" id="parseTreeParserName">Operator Precedence</span>
+    </div>
+
+    <div class="parse-tree-box">
+        <div class="tree" id="parseTreeOutput">
+            Parse tree will appear here...
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Final Result</h2>
+    </div>
+
+    <div class="message-box" id="finalResultBox">
+        The input is syntactically correct for the selected parser.
+    </div>
+</div>
+
+<script src="Syntax.js"></script>
+</body>
+</html>

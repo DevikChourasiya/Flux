@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Intermediate Code Generation</title>
+<link rel="stylesheet" href="Intermediate.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Intermediate Code</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <a href="../Preprocessor/Pre.html" class="tab completed">1. Preprocessor</a>
+    <a href="../Lexical/Lexical.html" class="tab completed">2. Lexical Analysis</a>
+    <a href="../Syntax/Syntax.html" class="tab completed">3. Syntax Analysis</a>
+    <a href="../Semantic/Semantic.html" class="tab completed">4. Semantic Analysis</a>
+    <div class="tab active">5. Intermediate Code</div>
+    <a href="../Optimization/Optimization.html" class="tab">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab">7. Code Generation</a>
+</div>
+
+<div class="source-editor-card">
+
+    <div class="editor-topbar">
+        <div class="editor-title">
+            <span class="yellow-dot"></span>
+            <h2>Source Code</h2>
+            <span class="file-badge">main.c</span>
+        </div>
+
+        <div class="editor-actions">
+            <button class="secondary-btn" onclick="loadPreviousPhaseInput()">Load Previous Phase Input</button>
+            <button class="secondary-btn" onclick="loadSample()">Load Sample</button>
+            <button class="secondary-btn" onclick="clearAll()">Clear</button>
+            <button class="main-run-btn" onclick="runIntermediateCode()">▷ Generate Intermediate Code</button>
+        </div>
+    </div>
+
+    <div class="code-editor-box">
+        <div class="line-numbers" id="lineNumbers">1</div>
+
+        <div class="editor-wrapper">
+            <pre id="highlightLayer"></pre>
+<textarea id="codeInput" spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int c = 5;
+    int result = a + b * c;
+    return 0;
+}</textarea>
+        </div>
+    </div>
+
+    <div class="editor-statusbar">
+        <div>
+            Lines: <b id="lineCount">0</b>
+            <span>Chars: <b id="charCount">0</b></span>
+        </div>
+
+        <div>
+            <span id="analysisStatus">Ready</span>
+            <span>·</span>
+            <span><b id="statusTacCount">0</b> TAC ops</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="card output-card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Intermediate Code Output</h2>
+        <span class="status-badge cyan">Phase 05</span>
+    </div>
+
+    <div class="message-box" id="icgOutputMessage">
+        Intermediate Code Generation creates TAC, Quadruples, Triples, and temporary variables.
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>EXPRESSIONS</h3>
+        <p id="expressionCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>TAC OPS</h3>
+        <p id="tacCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>TEMP VARIABLES</h3>
+        <p id="tempCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>STATUS</h3>
+        <p class="green-number" id="statusCount">OK</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Semantic Input Summary</h2>
+        <span class="status-badge green" id="semanticStatusBadge">ready</span>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-box">
+            <h3>Semantic Symbols</h3>
+            <p id="semanticSymbolCount">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Semantic Errors</h3>
+            <p id="semanticErrorCount">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Generation Status</h3>
+            <p id="generationStatus">Waiting</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Expression Extracted</h2>
+        <span class="status-badge yellow" id="expressionBadge">0 found</span>
+    </div>
+
+    <div class="expression-box" id="expressionOutput">
+        Expression output will appear here...
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Three-Address Code (Step-by-Step)</h2>
+        <span class="status-badge yellow" id="tacBadge">0 ops</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Source Expression</th>
+                    <th>Three Address Code</th>
+                </tr>
+            </thead>
+            <tbody id="tacTableBody">
+                <tr>
+                    <td colspan="3">TAC will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Quadruples</h2>
+            <span class="status-badge yellow" id="quadBadge">0 rows</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Operator</th>
+                        <th>Arg1</th>
+                        <th>Arg2</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="quadrupleBody">
+                    <tr>
+                        <td colspan="5">Quadruples will appear here...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Triples</h2>
+            <span class="status-badge yellow" id="tripleBadge">0 rows</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Operator</th>
+                        <th>Arg1</th>
+                        <th>Arg2</th>
+                    </tr>
+                </thead>
+                <tbody id="tripleBody">
+                    <tr>
+                        <td colspan="4">Triples will appear here...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Temporary Variables</h2>
+            <span class="status-badge cyan" id="tempBadge">0 temps</span>
+        </div>
+
+        <div class="code-output small-output" id="tempOutput">
+            Temporary variables will appear here...
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> DAG View / Optimized Representation</h2>
+            <span class="status-badge cyan">DAG</span>
+        </div>
+
+        <div class="dag-box" id="dagOutput">
+            DAG view will appear here...
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Final Result</h2>
+    </div>
+
+    <div class="message-box" id="finalResultBox">
+        Run intermediate code generation to see final result.
+    </div>
+</div>
+
+<script src="Intermediate.js"></script>
+</body>
+</html>

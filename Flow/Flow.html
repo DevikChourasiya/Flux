@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Compiler Flow</title>
+<link rel="stylesheet" href="Flow.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Compiler Flow</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <div class="tab active">Compiler Flow</div>
+    <a href="../Preprocessor/Pre.html" class="tab">1. Preprocessor</a>
+    <a href="../Lexical/Lexical.html" class="tab">2. Lexical Analysis</a>
+    <a href="../Syntax/Syntax.html" class="tab">3. Syntax Analysis</a>
+    <a href="../Semantic/Semantic.html" class="tab">4. Semantic Analysis</a>
+    <a href="../Intermediate/Intermediate.html" class="tab">5. Intermediate Code</a>
+    <a href="../Optimization/Optimization.html" class="tab">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab">7. Code Generation</a>
+</div>
+
+<div class="main-card">
+
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Complete Compiler Design Flow</h2>
+        <span class="status-badge">Interactive</span>
+    </div>
+
+    <div class="diagram-wrap">
+
+        <div class="diagram">
+
+            <svg class="diagram-lines" viewBox="0 0 1100 850">
+
+                <defs>
+                    <marker id="arrowYellow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+                        <path d="M0,0 L0,8 L11,4 z" fill="#facc15"></path>
+                    </marker>
+
+                    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+                        <path d="M0,0 L0,8 L11,4 z" fill="#dbeafe"></path>
+                    </marker>
+
+                    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+                        <path d="M0,0 L0,8 L11,4 z" fill="#fca5a5"></path>
+                    </marker>
+                </defs>
+
+                <!-- MAIN DOWNWARD FLOW -->
+                <line class="main-arrow flow-path" data-step="source" x1="550" y1="58" x2="550" y2="100" marker-end="url(#arrowYellow)" />
+                <line class="main-arrow flow-path" data-step="lexical" x1="550" y1="165" x2="550" y2="205" marker-end="url(#arrowYellow)" />
+                <line class="main-arrow flow-path" data-step="syntax" x1="550" y1="270" x2="550" y2="310" marker-end="url(#arrowYellow)" />
+                <line class="main-arrow flow-path" data-step="semantic" x1="550" y1="375" x2="550" y2="415" marker-end="url(#arrowYellow)" />
+                <line class="main-arrow flow-path" data-step="intermediate" x1="550" y1="480" x2="550" y2="520" marker-end="url(#arrowYellow)" />
+                <line class="main-arrow flow-path" data-step="optimization" x1="550" y1="585" x2="550" y2="625" marker-end="url(#arrowYellow)" />
+                <line class="main-arrow flow-path" data-step="codegen" x1="550" y1="690" x2="550" y2="735" marker-end="url(#arrowYellow)" />
+
+                <!-- SYMBOL TABLE TO PHASES -->
+                <path class="symbol-arrow flow-path" data-step="symbol" d="M250 390 H330 V132 H410" marker-end="url(#arrowBlue)" />
+                <path class="symbol-arrow flow-path" data-step="symbol" d="M250 390 H345 V237 H410" marker-end="url(#arrowBlue)" />
+                <path class="symbol-arrow flow-path" data-step="symbol" d="M250 390 H360 V342 H410" marker-end="url(#arrowBlue)" />
+                <path class="symbol-arrow flow-path" data-step="symbol" d="M250 390 H410" marker-end="url(#arrowBlue)" />
+                <path class="symbol-arrow flow-path" data-step="symbol" d="M250 390 H360 V552 H410" marker-end="url(#arrowBlue)" />
+                <path class="symbol-arrow flow-path" data-step="symbol" d="M250 390 H345 V657 H410" marker-end="url(#arrowBlue)" />
+
+                <!-- PHASES TO ERROR HANDLING -->
+                <path class="error-arrow flow-path" data-step="error" d="M690 132 H770 V390 H850" marker-end="url(#arrowRed)" />
+                <path class="error-arrow flow-path" data-step="error" d="M690 237 H755 V390 H850" marker-end="url(#arrowRed)" />
+                <path class="error-arrow flow-path" data-step="error" d="M690 342 H740 V390 H850" marker-end="url(#arrowRed)" />
+                <path class="error-arrow flow-path" data-step="error" d="M690 447 H740 V390 H850" marker-end="url(#arrowRed)" />
+                <path class="error-arrow flow-path" data-step="error" d="M690 552 H755 V390 H850" marker-end="url(#arrowRed)" />
+                <path class="error-arrow flow-path" data-step="error" d="M690 657 H770 V390 H850" marker-end="url(#arrowRed)" />
+
+            </svg>
+
+            <div class="source-label">Source Code</div>
+
+            <a href="../Lexical/Lexical.html" class="phase-box phase1 interactive" data-step="lexical">
+                <span class="phase-no">01</span>
+                <span>Lexical Analysis</span>
+            </a>
+
+            <a href="../Syntax/Syntax.html" class="phase-box phase2 interactive" data-step="syntax">
+                <span class="phase-no">02</span>
+                <span>Syntax Analysis</span>
+            </a>
+
+            <a href="../Semantic/Semantic.html" class="phase-box phase3 interactive" data-step="semantic">
+                <span class="phase-no">03</span>
+                <span>Semantic Analysis</span>
+            </a>
+
+            <a href="../Intermediate/Intermediate.html" class="phase-box phase4 interactive" data-step="intermediate">
+                <span class="phase-no">04</span>
+                <span>Intermediate Code<br>Generation</span>
+            </a>
+
+            <div class="phase-box phase5 optimization-box interactive" data-step="optimization">
+                <span class="phase-no">05</span>
+                <span>Code Optimization</span>
+            </div>
+
+            <a href="../Code%20Generation/CodeGeneration.html" class="phase-box phase6 final-phase interactive" data-step="codegen">
+                <span class="phase-no final-no">06</span>
+                <span>Code Generation</span>
+            </a>
+
+            <div class="side-box symbol-box interactive" data-step="symbol">
+                <h3>Symbol Table</h3>
+                <p>Stores identifiers, data types, scope, category and memory info.</p>
+            </div>
+
+            <div class="side-box error-box interactive" data-step="error">
+                <h3>Error Handling</h3>
+                <p>Reports lexical, syntax, semantic and code generation errors.</p>
+            </div>
+
+            <div class="machine-label">Machine Language Code</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="detail-card">
+    <h2 id="detailTitle">Hover on any phase</h2>
+    <p id="detailText">Move your mouse over any compiler phase to highlight its relation with Symbol Table and Error Handling.</p>
+</div>
+
+<script src="Flow.js"></script>
+</body>
+</html>

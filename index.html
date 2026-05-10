@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FLUX Compiler Visualizer</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #020617;
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+        }
+
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FLUX</h1>
+    <p>Compiler Design Visualizer</p>
+</header>
+
+<div class="container">
+
+    <a class="card" href="Preprocessor/Pre.html">
+        <h2>Preprocessor</h2>
+        <p>Macro expansion, header inclusion and preprocessing steps.</p>
+    </a>
+
+    <a class="card" href="Lexical/Lexical.html">
+        <h2>Lexical Analysis</h2>
+        <p>Token generation, lexemes and token table.</p>
+    </a>
+
+    <a class="card" href="Syntax/Syntax.html">
+        <h2>Syntax Analysis</h2>
+        <p>Parsing, parse tree and grammar checking.</p>
+    </a>
+
+    <a class="card" href="Semantic/Semantic.html">
+        <h2>Semantic Analysis</h2>
+        <p>Symbol table, type checking and error handling.</p>
+    </a>
+
+    <a class="card" href="Intermediate/Intermediate.html">
+        <h2>Intermediate Code</h2>
+        <p>Three address code, quadruples, triples and DAG.</p>
+    </a>
+
+    <a class="card" href="Optimization/Optimization.html">
+        <h2>Code Optimization</h2>
+        <p>Constant folding, dead code elimination and optimized TAC.</p>
+    </a>
+
+    <a class="card" href="CodeGeneration/CodeGeneration.html">
+        <h2>Code Generation</h2>
+        <p>Target code generation and final output.</p>
+    </a>
+
+    <a class="card" href="Flow/Flow.html">
+        <h2>Compiler Flow</h2>
+        <p>Complete compiler phase flow visualization.</p>
+    </a>
+
+</div>
+
+</body>
+</html>

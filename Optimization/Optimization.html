@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Code Optimization</title>
+<link rel="stylesheet" href="Optimization.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Code Optimization</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <a href="../Flow/Flow.html" class="tab">Compiler Flow</a>
+    <a href="../Preprocessor/Pre.html" class="tab completed">1. Preprocessor</a>
+    <a href="../Lexical/Lexical.html" class="tab completed">2. Lexical Analysis</a>
+    <a href="../Syntax/Syntax.html" class="tab completed">3. Syntax Analysis</a>
+    <a href="../Semantic/Semantic.html" class="tab completed">4. Semantic Analysis</a>
+    <a href="../Intermediate/Intermediate.html" class="tab completed">5. Intermediate Code</a>
+    <a href="../Optimization/Optimization.html" class="tab active">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab">7. Code Generation</a>
+</div>
+
+<div class="source-editor-card">
+
+    <div class="editor-topbar">
+        <div class="editor-title">
+            <span class="yellow-dot"></span>
+            <h2>Source Code</h2>
+            <span class="file-badge">main.c</span>
+        </div>
+
+        <div class="editor-actions">
+            <button class="secondary-btn" onclick="loadPreviousPhaseInput()">Load Previous Phase Input</button>
+            <button class="secondary-btn" onclick="loadSample()">Load Sample</button>
+            <button class="secondary-btn" onclick="clearAll()">Clear</button>
+            <button class="main-run-btn" onclick="runOptimization()">▷ Run Optimization</button>
+        </div>
+    </div>
+
+    <div class="code-editor-box">
+        <div class="line-numbers" id="lineNumbers">1</div>
+
+        <div class="editor-wrapper">
+            <pre id="highlightLayer"></pre>
+<textarea id="codeInput" spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int c = 5;
+    int result = a + b * c;
+    return 0;
+}</textarea>
+        </div>
+    </div>
+
+    <div class="editor-statusbar">
+        <div>
+            Lines: <b id="lineCount">0</b>
+            <span>Chars: <b id="charCount">0</b></span>
+        </div>
+
+        <div>
+            <span id="analysisStatus">Ready</span>
+            <span>·</span>
+            <span><b id="optimizedStatusCount">0</b> optimized ops</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="card output-card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Code Optimization Output</h2>
+        <span class="status-badge cyan">Phase 06</span>
+    </div>
+
+    <div class="message-box" id="optimizationOutputMessage">
+        Code Optimization improves intermediate code before final Code Generation.
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>ORIGINAL TAC</h3>
+        <p id="originalTacCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>OPTIMIZED TAC</h3>
+        <p id="optimizedTacCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>REMOVED</h3>
+        <p id="removedCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>OPTIMIZATION</h3>
+        <p class="green-number" id="optimizationPercent">0%</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Intermediate Code Input</h2>
+        <span class="status-badge yellow" id="inputBadge">0 TAC</span>
+    </div>
+
+    <div class="code-output" id="intermediateInputOutput">
+        Intermediate TAC will appear here...
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Optimization Techniques Applied</h2>
+        <span class="status-badge cyan" id="techniqueBadge">6 techniques</span>
+    </div>
+
+    <div class="tech-grid">
+
+        <div class="tech-card">
+            <h3>Constant Folding</h3>
+            <p>Evaluates constant expressions at compile time.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Constant Propagation</h3>
+            <p>Replaces variables with known constant values.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Algebraic Simplification</h3>
+            <p>Simplifies expressions like x + 0, x * 1, x * 0.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Common Subexpression Elimination</h3>
+            <p>Reuses already computed repeated expressions.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Dead Code Elimination</h3>
+            <p>Removes temporary code whose result is never used.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Copy Propagation</h3>
+            <p>Removes unnecessary temporary copy assignments.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Optimization Comparison Table</h2>
+        <span class="status-badge yellow" id="comparisonBadge">0 rows</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Original TAC</th>
+                    <th>Optimization</th>
+                    <th>Optimized TAC</th>
+                </tr>
+            </thead>
+            <tbody id="comparisonTableBody">
+                <tr>
+                    <td colspan="4">Comparison table will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Constant Folding / Propagation</h2>
+            <span class="status-badge green" id="constantBadge">ready</span>
+        </div>
+
+        <div class="code-output small-output" id="constantOutput">
+            Constant optimization output will appear here...
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Algebraic Simplification</h2>
+            <span class="status-badge green" id="algebraicBadge">ready</span>
+        </div>
+
+        <div class="code-output small-output" id="algebraicOutput">
+            Algebraic simplification output will appear here...
+        </div>
+    </div>
+
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Common Subexpression Elimination</h2>
+            <span class="status-badge green" id="cseBadge">ready</span>
+        </div>
+
+        <div class="code-output small-output" id="cseOutput">
+            CSE output will appear here...
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Dead Code / Copy Propagation</h2>
+            <span class="status-badge green" id="deadCodeBadge">ready</span>
+        </div>
+
+        <div class="code-output small-output" id="deadCodeOutput">
+            Dead code and copy propagation output will appear here...
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Optimized Three Address Code</h2>
+        <span class="status-badge yellow" id="optimizedTacBadge">0 TAC</span>
+    </div>
+
+    <div class="code-output" id="optimizedTacOutput">
+        Optimized TAC will appear here...
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Optimized Quadruples</h2>
+        <span class="status-badge yellow" id="quadBadge">0 rows</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Operator</th>
+                    <th>Arg1</th>
+                    <th>Arg2</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody id="optimizedQuadBody">
+                <tr>
+                    <td colspan="5">Optimized quadruples will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Final Result</h2>
+    </div>
+
+    <div class="message-box" id="finalResultBox">
+        Run code optimization to see final result.
+    </div>
+</div>
+
+<script src="Optimization.js"></script>
+</body>
+</html>

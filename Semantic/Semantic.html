@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Semantic Analysis</title>
+<link rel="stylesheet" href="Semantic.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Semantic Analysis</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <a href="../Preprocessor/Pre.html" class="tab completed">1. Preprocessor</a>
+    <a href="../Lexical/Lexical.html" class="tab completed">2. Lexical Analysis</a>
+    <a href="../Syntax/Syntax.html" class="tab completed">3. Syntax Analysis</a>
+    <div class="tab active">4. Semantic Analysis</div>
+    <a href="../Intermediate/Intermediate.html" class="tab">5. Intermediate Code</a>
+    <a href="../Optimization/Optimization.html" class="tab">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab">7. Code Generation</a>
+</div>
+
+<div class="source-editor-card">
+
+    <div class="editor-topbar">
+        <div class="editor-title">
+            <span class="yellow-dot"></span>
+            <h2>Source Code</h2>
+            <span class="file-badge">main.c</span>
+        </div>
+
+        <div class="editor-actions">
+            <button class="secondary-btn" onclick="loadPreviousPhaseInput()">Load Previous Phase Input</button>
+            <button class="secondary-btn" onclick="loadSample()">Load Sample</button>
+            <button class="secondary-btn" onclick="clearAll()">Clear</button>
+            <button class="main-run-btn" onclick="runSemanticAnalysis()">▷ Run Semantic Analysis</button>
+        </div>
+    </div>
+
+    <div class="code-editor-box">
+        <div class="line-numbers" id="lineNumbers">1</div>
+
+        <div class="editor-wrapper">
+            <pre id="highlightLayer"></pre>
+<textarea id="codeInput" spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int sum = a + b;
+    printf("%d", sum);
+    return 0;
+}</textarea>
+        </div>
+    </div>
+
+    <div class="editor-statusbar">
+        <div>
+            Lines: <b id="lineCount">0</b>
+            <span>Chars: <b id="charCount">0</b></span>
+        </div>
+
+        <div>
+            <span id="analysisStatus">Ready</span>
+            <span>·</span>
+            <span><b id="statusErrorCount">0</b> semantic errors</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="card output-card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Semantic Analysis Output</h2>
+        <span class="status-badge cyan">Phase 04</span>
+    </div>
+
+    <div class="message-box" id="semanticOutputMessage">
+        Semantic analysis checks declaration, type compatibility, scope, assignments, and function calls.
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>TOTAL SYMBOLS</h3>
+        <p id="totalSymbols">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>TYPE CHECKS</h3>
+        <p id="typeChecks">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>SCOPE CHECKS</h3>
+        <p id="scopeChecks">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>ERRORS</h3>
+        <p class="green-number" id="semanticErrorCount">0</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Symbol Table</h2>
+        <span class="status-badge cyan" id="symbolBadge">0 symbols</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Data Type</th>
+                    <th>Category</th>
+                    <th>Scope</th>
+                    <th>Line</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="symbolTableBody">
+                <tr>
+                    <td colspan="6">Symbol table will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Declaration Checking</h2>
+            <span class="status-badge green" id="declarationBadge">clean</span>
+        </div>
+
+        <div class="check-box" id="declarationOutput">
+            Declaration checking output will appear here...
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Type Checking</h2>
+            <span class="status-badge green" id="typeBadge">clean</span>
+        </div>
+
+        <div class="check-box" id="typeOutput">
+            Type checking output will appear here...
+        </div>
+    </div>
+
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Scope Checking</h2>
+            <span class="status-badge green" id="scopeBadge">clean</span>
+        </div>
+
+        <div class="check-box" id="scopeOutput">
+            Scope checking output will appear here...
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Assignment Compatibility</h2>
+            <span class="status-badge green" id="assignmentBadge">clean</span>
+        </div>
+
+        <div class="check-box" id="assignmentOutput">
+            Assignment compatibility output will appear here...
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Function Call Checking</h2>
+        <span class="status-badge green" id="functionBadge">clean</span>
+    </div>
+
+    <div class="check-box" id="functionOutput">
+        Function call checking output will appear here...
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Semantic Errors</h2>
+        <span class="status-badge green" id="errorBadge">clean</span>
+    </div>
+
+    <div class="error-box" id="semanticErrors">
+        No semantic errors found.
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Diagnostics</h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Check</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody id="diagnosticsBody">
+                <tr>
+                    <td>Declaration checking</td>
+                    <td><span class="diag-badge pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Undeclared variables</td>
+                    <td><span class="diag-badge pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Type compatibility</td>
+                    <td><span class="diag-badge pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Scope checking</td>
+                    <td><span class="diag-badge pending">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Final Result</h2>
+    </div>
+
+    <div class="message-box" id="finalResultBox">
+        Run semantic analysis to see final result.
+    </div>
+</div>
+
+<script src="Semantic.js"></script>
+</body>
+</html>

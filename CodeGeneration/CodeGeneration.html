@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLUX | Code Generation</title>
+<link rel="stylesheet" href="CodeGeneration.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⚡ FLUX | Code Generation</h1>
+    <p>Framework for Logical Understanding & eXecution</p>
+</div>
+
+<div class="tabs">
+    <a href="../Preprocessor/Pre.html" class="tab completed">1. Preprocessor</a>
+    <a href="../Lexical/Lexical.html" class="tab completed">2. Lexical Analysis</a>
+    <a href="../Syntax/Syntax.html" class="tab completed">3. Syntax Analysis</a>
+    <a href="../Semantic/Semantic.html" class="tab completed">4. Semantic Analysis</a>
+    <a href="../Intermediate/Intermediate.html" class="tab completed">5. Intermediate Code</a>
+    <a href="../Optimization/Optimization.html" class="tab completed">6. Code Optimization</a>
+    <a href="../CodeGeneration/CodeGeneration.html" class="tab active">7. Code Generation</a>
+</div>
+
+<div class="source-editor-card">
+
+    <div class="editor-topbar">
+        <div class="editor-title">
+            <span class="yellow-dot"></span>
+            <h2>Source Code</h2>
+            <span class="file-badge">main.c</span>
+        </div>
+
+        <div class="editor-actions">
+            <button class="secondary-btn" onclick="loadPreviousPhaseInput()">Load Previous Phase Input</button>
+            <button class="secondary-btn" onclick="loadSample()">Load Sample</button>
+            <button class="secondary-btn" onclick="clearAll()">Clear</button>
+            <button class="main-run-btn" onclick="runCodeGeneration()">▷ Generate Target Code</button>
+        </div>
+    </div>
+
+    <div class="code-editor-box">
+        <div class="line-numbers" id="lineNumbers">1</div>
+
+        <div class="editor-wrapper">
+            <pre id="highlightLayer"></pre>
+<textarea id="codeInput" spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int c = 5;
+    int result = a + b * c;
+    return 0;
+}</textarea>
+        </div>
+    </div>
+
+    <div class="editor-statusbar">
+        <div>
+            Lines: <b id="lineCount">0</b>
+            <span>Chars: <b id="charCount">0</b></span>
+        </div>
+
+        <div>
+            <span id="analysisStatus">Ready</span>
+            <span>·</span>
+            <span><b id="instructionCountStatus">0</b> instructions</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="card output-card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Code Generation Output</h2>
+        <span class="status-badge cyan">Phase 06</span>
+    </div>
+
+    <div class="message-box" id="codeGenOutputMessage">
+        Code Generation converts Intermediate Code into target assembly-like code.
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>TAC OPS</h3>
+        <p id="tacOpsCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>INSTRUCTIONS</h3>
+        <p id="instructionCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>REGISTERS USED</h3>
+        <p id="registerCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>STATUS</h3>
+        <p class="green-number" id="statusCount">OK</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Intermediate Code Input</h2>
+        <span class="status-badge yellow" id="tacInputBadge">0 TAC</span>
+    </div>
+
+    <div class="code-output" id="intermediateInputOutput">
+        Intermediate code input will appear here...
+    </div>
+</div>
+
+<div class="double-grid">
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Register Allocation</h2>
+            <span class="status-badge cyan" id="registerBadge">0 registers</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable / Temporary</th>
+                        <th>Register</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody id="registerTableBody">
+                    <tr>
+                        <td colspan="3">Register allocation will appear here...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2><span class="yellow-dot"></span> Memory Map</h2>
+            <span class="status-badge cyan" id="memoryBadge">0 entries</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Memory Address</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody id="memoryTableBody">
+                    <tr>
+                        <td colspan="3">Memory map will appear here...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Target Assembly Code</h2>
+        <span class="status-badge yellow" id="assemblyBadge">0 lines</span>
+    </div>
+
+    <div class="assembly-box" id="assemblyOutput">
+        Target assembly code will appear here...
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Instruction Table</h2>
+        <span class="status-badge yellow" id="instructionBadge">0 rows</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Instruction</th>
+                    <th>Operand 1</th>
+                    <th>Operand 2</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody id="instructionTableBody">
+                <tr>
+                    <td colspan="5">Instruction table will appear here...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Final Generated Code</h2>
+        <span class="status-badge green" id="finalCodeBadge">ready</span>
+    </div>
+
+    <div class="final-code-box" id="finalCodeOutput">
+        Final generated code will appear here...
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title-row">
+        <h2><span class="yellow-dot"></span> Final Result</h2>
+    </div>
+
+    <div class="message-box" id="finalResultBox">
+        Run code generation to see final result.
+    </div>
+</div>
+
+<script src="CodeGeneration.js"></script>
+</body>
+</html>
